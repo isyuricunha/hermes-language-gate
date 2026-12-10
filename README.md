@@ -8,16 +8,20 @@ Requires [Hermes Agent](https://github.com/NousResearch/hermes-agent) 1.0 with t
 
 ```bash
 hermes plugins install isyuricunha/hermes-language-gate --no-enable
-hermes plugins doctor ella-language-gate --ci
+hermes plugins doctor language-gate --ci
 ```
 
-Set `HERMES_LANGUAGE_GATE_BOARD` as described below before enabling the plugin with `hermes plugins enable ella-language-gate`. The setting must be present in the gateway process environment.
+Set `HERMES_LANGUAGE_GATE_BOARD` as described below before enabling the plugin with `hermes plugins enable language-gate`. The setting must be present in the gateway process environment.
+
+## Migrating an existing installation
+
+The installed plugin ID is now `language-gate`. Existing installations using `ella-language-gate` must be migrated explicitly: the native Git updater does not rename non-catalog installations. Back up any plugin-local files, state and configuration first. Stop or disable the old instance using the native plugin manager, migrate its configuration entry and state to the new ID, and install the new name with the instructions above. Do not enable both names at once. Preserve existing state and permissions; do not use a forced reinstall to overwrite a different plugin.
 
 ## Update and removal
 
 ```bash
-hermes plugins update ella-language-gate
-hermes plugins disable ella-language-gate
+hermes plugins update language-gate
+hermes plugins disable language-gate
 ```
 
 Use the activation information printed by Hermes. Start a new session when required; restart an existing gateway only when idle if Hermes reports that it is necessary.

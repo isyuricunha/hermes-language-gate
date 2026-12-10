@@ -1,4 +1,4 @@
-name: ella-language-gate
+name: language-gate
 version: "1.0.1"
 description: Enforce English-only agent output for an explicitly selected Kanban board.
 provides_hooks:
