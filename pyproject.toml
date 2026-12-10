@@ -1,6 +1,6 @@
 [project]
 name = "hermes-language-gate"
-version = "1.0.1"
+version = "2.0.0"
 description = "Enforce English output on a selected Hermes Kanban board."
 requires-python = ">=3.14"
 dependencies = []

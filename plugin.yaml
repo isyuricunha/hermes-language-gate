@@ -1,5 +1,5 @@
 name: language-gate
-version: "1.0.1"
+version: "2.0.0"
 description: Enforce English-only agent output for an explicitly selected Kanban board.
 provides_hooks:
   - pre_llm_call
