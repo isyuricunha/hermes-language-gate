@@ -1,6 +1,16 @@
 # Hermes Language Gate
 
-A standalone extension for Hermes Agent.
+English-output guidance and heuristic final-response enforcement for a selected Hermes Kanban board.
+
+## Purpose and use cases
+
+Keep task reports consistent on one explicitly configured Kanban board without applying a global language preference to ordinary conversations. The output check uses limited language heuristics, not a general-purpose language classifier.
+
+Typical use cases:
+
+- Keep a shared engineering board's worker updates in English.
+- Apply an English reporting convention to one board without changing a personal chat language.
+- Replace a detected nonconforming final reply with a neutral status message while preserving the native task record.
 
 ## Installation
 
