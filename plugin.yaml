@@ -1,0 +1,6 @@
+name: ella-language-gate
+version: "1.0.1"
+description: Enforce English-only agent output for an explicitly selected Kanban board.
+provides_hooks:
+  - pre_llm_call
+  - transform_llm_output
