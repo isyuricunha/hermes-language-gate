@@ -2,6 +2,26 @@
 
 A standalone extension for Hermes Agent.
 
+## Installation
+
+Requires [Hermes Agent](https://github.com/NousResearch/hermes-agent) 1.0 with the native plugin manager.
+
+```bash
+hermes plugins install isyuricunha/hermes-language-gate --no-enable
+hermes plugins doctor ella-language-gate --ci
+```
+
+Set `HERMES_LANGUAGE_GATE_BOARD` as described below before enabling the plugin with `hermes plugins enable ella-language-gate`. The setting must be present in the gateway process environment.
+
+## Update and removal
+
+```bash
+hermes plugins update ella-language-gate
+hermes plugins disable ella-language-gate
+```
+
+Use the activation information printed by Hermes. Start a new session when required; restart an existing gateway only when idle if Hermes reports that it is necessary.
+
 ## Verification
 
 Run `hermes --run-module unittest discover -s . -p test_compat.py` with Hermes 1.0 installed. Review the plugin and its permissions before enabling it.
