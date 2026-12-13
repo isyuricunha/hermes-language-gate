@@ -2,6 +2,12 @@
 
 <!-- version list -->
 
+## v2.1.0 (2026-12-13)
+
+### Features
+
+* configure board and language guidance per profile ([9e9c9be](https://github.com/isyuricunha/hermes-language-gate/commit/9e9c9be344bfc1658c863be7e475ebf8a87cbaaf))
+
 ## v2.0.0 (2026-12-10)
 
 ### Bug Fixes
