@@ -50,6 +50,10 @@ Set `HERMES_LANGUAGE_GATE_BOARD` to the board to enforce English output on. An e
 
 CI runs offline regression tests against a pinned Hermes runtime. Semantic Release maintains version stamps and the changelog after successful tests on `main`. Releases do not deploy to a running agent.
 
+## Local preferences
+
+Set `plugins.entries.language-gate.settings.board` to the exact Kanban board name and `settings.policy` in the same entry to a local reminder. An explicit board takes precedence over `HERMES_LANGUAGE_GATE_BOARD`. A blank board disables both hooks. Reload plugins after editing these settings.
+
 ## Release automation
 
 After the test jobs pass on `main`, the workflow runs `@semantic-release/core` with locked dependencies under `release/`. Conventional Commits determine the next stable version. A release updates the version stamps and changelog, then verifies the Git tag and GitHub release. CI and documentation changes alone do not require a version bump.

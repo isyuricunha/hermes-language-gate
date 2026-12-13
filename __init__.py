@@ -33,8 +33,8 @@ _POLICY = (
 )
 
 
-def _active() -> bool:
-    target = os.environ.get(BOARD_ENV, "").strip()
+def _active(board=None) -> bool:
+    target = board.strip() if isinstance(board, str) else os.environ.get(BOARD_ENV, "").strip()
     return bool(target) and os.environ.get("HERMES_KANBAN_BOARD", "").strip() == target
 
 
@@ -43,20 +43,31 @@ def _contains_forbidden_language(text: str) -> bool:
     return bool(_LATIN_DIACRITICS.search(value) or _PORTUGUESE_WORDS.search(value))
 
 
-def _inject_policy(**kwargs):
+def _inject_policy(*, board=None, policy=_POLICY, **kwargs):
     del kwargs
-    if not _active():
+    if not _active(board):
         return None
-    return {"context": _POLICY}
+    return {"context": policy}
 
 
-def _transform_final(response_text: str, **kwargs):
+def _transform_final(response_text: str, *, board=None, **kwargs):
     del kwargs
-    if not _active() or not _contains_forbidden_language(response_text):
+    if not _active(board) or not _contains_forbidden_language(response_text):
         return None
     return FALLBACK
 
 
 def register(ctx):
-    ctx.register_hook("pre_llm_call", _inject_policy)
-    ctx.register_hook("transform_llm_output", _transform_final)
+    board = ctx.get_config("board", None)
+    policy = ctx.get_config("policy", _POLICY)
+    if not isinstance(policy, str) or not policy.strip():
+        policy = _POLICY
+
+    def inject(**kwargs):
+        return _inject_policy(board=board, policy=policy)
+
+    def transform(response_text, **kwargs):
+        return _transform_final(response_text, board=board)
+
+    ctx.register_hook("pre_llm_call", inject)
+    ctx.register_hook("transform_llm_output", transform)

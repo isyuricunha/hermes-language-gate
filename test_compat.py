@@ -21,3 +21,19 @@ class CompatibilityTests(unittest.TestCase):
             self.assertIn("context", plugin._inject_policy())
             self.assertIsNone(plugin._transform_final("Tests passed."))
             self.assertEqual(plugin._transform_final("tarefa concluída"), plugin.FALLBACK)
+
+class ProfileTests(unittest.TestCase):
+    def hooks(self, **values):
+        from types import SimpleNamespace
+        result = {}
+        plugin.register(SimpleNamespace(get_config=values.get, register_hook=result.__setitem__))
+        return result
+
+    def test_profile_board_and_injection_are_isolated(self):
+        hooks = self.hooks(board="demo", policy="Write in English.")
+        with patch.dict(os.environ, {plugin.BOARD_ENV: "other", "HERMES_KANBAN_BOARD": "demo"}):
+            self.assertEqual(hooks["pre_llm_call"]()["context"], "Write in English.")
+            self.assertEqual(hooks["transform_llm_output"]("tarefa concluída"), plugin.FALLBACK)
+        with patch.dict(os.environ, {"HERMES_KANBAN_BOARD": "other"}):
+            self.assertIsNone(hooks["pre_llm_call"]())
+            self.assertIsNone(hooks["transform_llm_output"]("tarefa concluída"))
